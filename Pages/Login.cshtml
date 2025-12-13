@@ -1,0 +1,35 @@
+﻿@page
+@model DreamSavingWeb.Pages.LoginModel
+@{
+    ViewData["Title"] = "登入";
+}
+
+<div class="container mt-5" style="max-width: 400px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            <h4> 會員登入</h4>
+        </div>
+        <div class="card-body">
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">@Model.ErrorMessage</div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">帳號</label>
+                    <input asp-for="Username" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">密碼</label>
+                    <input asp-for="Password" type="password" class="form-control" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">登入</button>
+                <div class="mt-3 text-center">
+                    <span class="text-muted">還沒有帳號嗎？</span>
+                    <a asp-page="./Register" class="fw-bold text-primary">點我註冊</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

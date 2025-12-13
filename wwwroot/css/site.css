@@ -1,0 +1,132 @@
+﻿/* 全域設定：換字體、背景色 */
+body {
+    font-family: 'Noto Sans TC', sans-serif; /* 使用剛剛引入的字體 */
+    background-color: #f3f4f6; /* 很淺的灰白色，比純白不刺眼 */
+    color: #333;
+}
+
+/* 導覽列：漸層背景 + 玻璃質感 */
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand, .nav-link {
+    color: #fff !important; /* 強制變白字 */
+    font-weight: 500;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* 按鈕美化：圓角 + 漸層 */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50px; /* 變橢圓形 */
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px); /* 滑鼠移上去會浮起來 */
+        box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+    }
+
+.btn-success {
+    background: linear-gradient(135deg, #2af598 0%, #009efd 100%);
+    border: none;
+    border-radius: 50px;
+}
+
+/* 卡片美化：懸浮效果 + 陰影 */
+.card {
+    border: none; /* 去掉醜醜的邊框 */
+    border-radius: 15px; /* 圓角 */
+    background: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05); /* 淡淡的影子 */
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+    .card:hover {
+        transform: translateY(-5px); /* 卡片浮起來 */
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+.card-header {
+    background-color: white;
+    border-bottom: 1px solid #f0f0f0;
+    font-weight: bold;
+    padding: 1.5rem;
+}
+
+/* 進度條美化 */
+.progress {
+    border-radius: 20px;
+    height: 15px;
+    background-color: #e9ecef;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #00c6ff 0%, #0072ff 100%);
+    border-radius: 20px;
+}
+
+/* 輸入框美化 */
+.form-control {
+    border-radius: 10px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+}
+
+    .form-control:focus {
+        box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+        border-color: #764ba2;
+    }
+/* --- 👇 解決頁尾擋住內容的終極修正 👇 --- */
+
+/* 1. 讓整個網頁高度至少有視窗那麼高 */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* 2. 讓 Body 變成彈性盒子，垂直排列 */
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+    /* 3. 這行最重要！找到包住內容的容器，叫它「自動撐開」 */
+    /* 這樣它就會佔據所有剩餘空間，把頁尾用力推到最下面 */
+    body > .container {
+        flex: 1 0 auto;
+        width: 100%; /* 確保寬度滿版 */
+    }
+
+/* 4. 強制頁尾乖乖待在文件流中，取消任何固定定位 */
+footer {
+    flex-shrink: 0; /* 頁尾不可以被壓扁 */
+    position: relative !important; /* 確保它不是 Fixed */
+    width: 100%;
+    z-index: 10; /* 確保它不會被其他東西蓋住 */
+}
+/* --- 👇 設定圖示的特效 👇 --- */
+.settings-icon {
+    transition: all 0.3s ease; /* 讓變色有過渡效果 */
+    display: flex;
+    align-items: center;
+}
+
+    /* 滑鼠移上去時的動作 */
+    .settings-icon:hover {
+        color: #764ba2 !important; /* 變成漂亮的紫色 */
+        transform: rotate(90deg); /* 旋轉 90 度 */
+        cursor: pointer;
+    }

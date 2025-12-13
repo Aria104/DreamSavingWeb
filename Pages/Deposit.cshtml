@@ -1,0 +1,28 @@
+﻿@page "{id:int}"
+@model DreamSavingWeb.Pages.DepositModel
+@{
+    ViewData["Title"] = "我要存錢";
+}
+
+<div class="container mt-5" style="max-width: 500px;">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h4> 存入夢想基金</h4>
+        </div>
+        <div class="card-body">
+            <h5>目標：@Model.Dream.DreamName</h5>
+            <p class="text-muted">目前目標金額：$@Model.Dream.TargetAmount.ToString("N0")</p>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">存入金額</label>
+                    <input type="number" name="Amount" class="form-control form-control-lg" placeholder="輸入金額..." required min="1" />
+
+                    <span asp-validation-for="Amount" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-success w-100 btn-lg">確認存入</button>
+                <a asp-page="./Index" class="btn btn-secondary w-100 mt-2">取消</a>
+            </form>
+        </div>
+    </div>
+</div>

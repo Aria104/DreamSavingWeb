@@ -1,0 +1,50 @@
+﻿@page
+@model DreamSavingWeb.Pages.RegisterModel
+@{
+    ViewData["Title"] = "註冊帳號";
+}
+
+<div class="container mt-5" style="max-width: 400px;">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white text-center">
+            <h4>📝 新用戶註冊</h4>
+        </div>
+        <div class="card-body">
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">@Model.ErrorMessage</div>
+            }
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">帳號名稱</label>
+                    <input asp-for="Username" class="form-control" placeholder="請輸入帳號" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">電子信箱</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="name@example.com" required />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">密碼</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="至少 6 碼" required />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">確認密碼</label>
+                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="再次輸入密碼" required />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success">立即註冊</button>
+                    <a asp-page="./Login" class="btn btn-outline-secondary">返回登入</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

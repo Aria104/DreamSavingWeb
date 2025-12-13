@@ -1,0 +1,47 @@
+﻿@page
+@model DreamSavingWeb.Pages.CreateModel
+@{
+    ViewData["Title"] = "新增夢想";
+}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow border-0">
+        <div class="card-header bg-primary text-white text-center py-3" style="border-radius: 15px 15px 0 0;">
+            <h4 class="mb-0 fw-bold">✨ 許下一個新夢想</h4>
+        </div>
+
+        <div class="card-body p-4">
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">夢想名稱</label>
+                    <input asp-for="Dream.DreamName" class="form-control form-control-lg" placeholder="例如：買 PS5、去歐洲玩..." required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">目標金額 ($)</label>
+                    <input asp-for="Dream.TargetAmount" type="number" class="form-control form-control-lg" required min="1" />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">預計完成日期</label>
+                    <input asp-for="Dream.Deadline" type="date" class="form-control form-control-lg"
+                           lang="en-US"
+                           min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                           max="2099-12-31" required />
+                    <div class="form-text text-muted mt-2">
+                        <small>📅 請設定 2099 年以前的日期</small>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                        確認新增
+                    </button>
+                    <a asp-page="Index" class="btn btn-outline-secondary rounded-pill">
+                        取消
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

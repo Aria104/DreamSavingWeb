@@ -1,0 +1,95 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "我的夢想清單";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+        <h4 class="alert-heading">🎊 太棒了！</h4>
+        <p>@TempData["SuccessMessage"]</p>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="text-center mb-5 pt-4">
+    <h1 class="display-5 fw-bold text-dark mb-3">夢想基金計畫 🚀</h1>
+    <p class="lead text-muted mb-4">設定目標，一步步實現你的願望清單</p>
+    <a asp-page="./Create" class="btn btn-primary btn-lg px-5 shadow-lg rounded-pill">
+        ✨ 許下一個新夢想
+    </a>
+</div>
+
+<div class="row">
+    @if (Model.Dreams != null && Model.Dreams.Any())
+    {
+        @foreach (var item in Model.Dreams)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body d-flex flex-column p-4">
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title fw-bold text-primary mb-0" style="font-size: 1.25rem;">
+                                @item.DreamName
+                            </h5>
+                            <span class="badge bg-light text-secondary rounded-pill">進行中</span>
+                        </div>
+
+                        <h2 class="text-center fw-bold my-3" style="color: #4a5568;">
+                            $@item.TargetAmount.ToString("N0")
+                        </h2>
+
+                        <div class="d-flex justify-content-between text-muted small mb-3">
+                            <span>📅 @item.Deadline.ToString("yyyy-MM-dd")</span>
+                            <span>#@item.DreamId</span>
+                        </div>
+
+                        @{
+                            var currentAmount = item.SavingRecords != null ? item.SavingRecords.Sum(r => r.Amount) : 0;
+                            var percent = item.TargetAmount > 0 ? (int)((currentAmount / item.TargetAmount) * 100) : 0;
+                            if (percent > 100) percent = 100;
+                        }
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between small fw-bold mb-1">
+                                <span class="text-muted">目前存款</span>
+                                <span class="text-primary">@percent%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: @percent%"></div>
+                            </div>
+                            <div class="text-end mt-1">
+                                <small class="text-muted">$@currentAmount.ToString("N0") / $@item.TargetAmount.ToString("N0")</small>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto">
+                            <a asp-page="./Deposit" asp-route-id="@item.DreamId" class="btn btn-primary w-100 mb-2 rounded-pill fw-bold">
+                                 我要存錢
+                            </a>
+
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@item.DreamId" onsubmit="return confirm('確定要刪除「@item.DreamName」嗎？這會連同存款紀錄一起刪除喔！');">
+                                <button type="submit" class="btn btn-outline-danger w-100 rounded-pill fw-bold" style="border-width: 2px;">
+                                     刪除計畫
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12 mt-5">
+            <div class="text-center py-5" style="background: white; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);">
+                <h3 class="text-muted mb-3">📭 目前還沒有夢想計畫</h3>
+                <p class="text-secondary mb-4">你的夢想清單是空的，快去許願吧！</p>
+                <a asp-page="./Create" class="btn btn-outline-primary rounded-pill px-4">立即新增</a>
+            </div>
+        </div>
+    }
+</div>
